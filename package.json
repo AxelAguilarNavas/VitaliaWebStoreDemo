@@ -1,0 +1,19 @@
+{
+  "name": "vitalia-web-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Página de ventas demo de Vitalia conectada a Nexora Hub",
+  "engines": { "node": ">=20" },
+  "workspaces": ["web", "server"],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm start -w server",
+    "test": "npm test -w server",
+    "mock:nexora": "node server/scripts/mock-nexora.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.*
+!.env.example
+server/data
+web/dist
+dist
+*.log
+.DS_Store
