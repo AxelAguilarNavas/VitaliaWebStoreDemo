@@ -120,6 +120,10 @@ Zod en todas las entradas del servidor, `helmet`, CORS restringido, `express-rat
 `/api/orders/*` y `/api/admin/*`, sin `dangerouslySetInnerHTML` y comparación de contraseña en tiempo constante.
 El precio siempre se calcula en el servidor desde el catálogo.
 
+La CSP (`helmet`) conserva los valores por defecto y solo amplía `script-src`, `connect-src` e `img-src` con el origen
+de `NEXORA_BASE_URL`, necesario para el widget del chat (carga de `widget.js`, `fetch`/SSE y logo). No se usa
+`'unsafe-inline'` ni `'unsafe-eval'` en `script-src`.
+
 ## Equipo de agentes
 
 `.claude/agents/` define siete subagentes de Claude Code: **PO, Arquitecto, Planificador, UX/UI, Codificador, QA y

@@ -59,6 +59,18 @@ const adminOrder = (o) => ({
   sync: o.sync,
 });
 
+// Directivas CSP: valores por defecto de helmet + el origen del panel (NEXORA_BASE_URL)
+// para el widget de chat (script, fetch/SSE y logo de la empresa).
+export function buildCspDirectives(config) {
+  const panel = new URL(config.baseUrl).origin;
+  return {
+    'script-src': ["'self'", panel],
+    'connect-src': ["'self'", panel],
+    'img-src': ["'self'", 'data:', panel],
+    ...(config.production ? {} : { 'upgrade-insecure-requests': null }),
+  };
+}
+
 export function createApp({ config, store, syncer, rateLimits = {} }) {
   const app = express();
   if (config.trustProxy) app.set('trust proxy', 1);
@@ -68,7 +80,7 @@ export function createApp({ config, store, syncer, rateLimits = {} }) {
     helmet({
       contentSecurityPolicy: {
         useDefaults: true,
-        directives: { 'img-src': ["'self'", 'data:'], ...(config.production ? {} : { 'upgrade-insecure-requests': null }) },
+        directives: buildCspDirectives(config),
       },
     }),
   );
