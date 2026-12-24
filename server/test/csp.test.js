@@ -11,6 +11,7 @@ describe('buildCspDirectives', () => {
       expect(d[k]).toContain(panel);
     }
     expect(d['img-src']).toEqual(["'self'", 'data:', panel]);
+    expect(d['media-src']).toEqual(["'self'", 'blob:', panel]);
   });
 
   it('no permite inline ni eval en script-src', () => {
@@ -22,6 +23,7 @@ describe('buildCspDirectives', () => {
     const o = buildCspDirectives({ baseUrl: 'http://localhost:6001/api/', production: false });
     expect(o['script-src']).toContain('http://localhost:6001');
     expect(o['script-src']).not.toContain(panel);
+    expect(o['media-src']).toEqual(["'self'", 'blob:', 'http://localhost:6001']);
     expect(o['upgrade-insecure-requests']).toBeNull();
   });
 });

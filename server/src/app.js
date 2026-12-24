@@ -67,6 +67,7 @@ export function buildCspDirectives(config) {
     'script-src': ["'self'", panel],
     'connect-src': ["'self'", panel],
     'img-src': ["'self'", 'data:', panel],
+    'media-src': ["'self'", 'blob:', panel],
     ...(config.production ? {} : { 'upgrade-insecure-requests': null }),
   };
 }
